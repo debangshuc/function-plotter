@@ -14,10 +14,10 @@
 #define END_X 10
 #define START_Y -5
 #define END_Y 5
-#define STEP 0.1
+#define STEP 0.01
 
-#define SCALE_X START_X / END_X
-#define SCALE_Y START_Y / END_Y
+#define SCALE_X WIDTH / (END_X - START_X)
+#define SCALE_Y HEIGHT / (END_Y - START_Y)
 
 
 // Functions to Draw the Grid
@@ -61,8 +61,8 @@ void Plot(SDL_Surface *surface, char *expression){
         for(x=START_X; x<END_X; x+=STEP){
 
             double y= te_eval(expr);
-            SDL_Rect rect = (SDL_Rect){x, y, 2, 2};
-            Draw_At_Coord(surface, rect, 0xFFFFFF);
+            SDL_Rect rect = (SDL_Rect){x, y, 4, 4};
+            Draw_At_Coord(surface, &rect, 0xFFFFFF);
 
         }
     }
